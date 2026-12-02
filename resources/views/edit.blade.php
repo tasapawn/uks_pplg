@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -45,10 +44,8 @@
         @method('PUT')
 
         @if ($currentTipe === 'siswa')
-           
-
             <div class="form-group">
-                <label for="nama">Nama</label>
+                <label for="nama">Nama Lengkap</label>
                 <input type="text" name="nama" id="nama" value="{{ old('nama', $siswa->nama) }}" required>
             </div>
 
@@ -73,10 +70,10 @@
 
             <div class="form-group">
                 <label for="no_hp">Nomor HP</label>
-                <input type="text" name="no_hp" id="no_hp" value="{{ old('no_hp', $siswa->no_hp) }}" required>
+                <input type="text" name="no_hp" id="no_hp" value="{{ old('no_hp', $siswa->no_hp) }}" maxlength="15" required>
+            </div>
 
         @elseif ($currentTipe === 'obat')
-
             <div class="form-group">
                 <label for="nama_obat">Nama Obat</label>
                 <input type="text" name="nama_obat" id="nama_obat" value="{{ old('nama_obat', $obat->nama_obat) }}" required>
@@ -87,18 +84,7 @@
                 <input type="text" name="kategori" id="kategori" value="{{ old('kategori', $obat->kategori) }}" required>
             </div>
 
-            <div class="form-group">
-                <label for="gambar">Foto Obat (Opsional)</label>
-                @if (!empty($obat->gambar))
-                    <div id="current-image-wrapper" style="margin-bottom: 10px;">
-                      <img src="{{ asset('storage/obat/' . $obat->gambar) }}" alt="{{ $obat->nama_obat }}">
-                    </div>
-                @endif
-                <input type="file" name="gambar" id="gambar" accept="image/*" onchange="previewFotoObat(event)">
-                <div id="preview-wrapper" style="display:none; margin-top:10px;">
-                    <img id="preview-gambar" src="{{ asset('storage/obat/paracetamol.jpg') }}" alt="Preview Foto Obat Baru">
-                </div>
-            </div>
+            @include('partials.obat-photo-picker', ['daftarFotoObat' => $daftarFotoObat ?? [], 'obat' => $obat])
 
             <div class="form-group">
                 <label for="stok">Stok</label>
@@ -122,7 +108,7 @@
                     @foreach (($siswas ?? []) as $s)
                         <option value="{{ $s->id }}"
                             {{ (string) old('siswa_id', $kunjungan->siswa_id) === (string) $s->id ? 'selected' : '' }}>
-                            {{ $s->nis }} - {{ $s->nama }} ({{ $s->kelas }})
+                            {{ $s->nama }} ({{ $s->kelas }} - {{ $s->jurusan }})
                         </option>
                     @endforeach
                 </select>
@@ -157,26 +143,9 @@
                 <input type="number" name="jumlah_obat" id="jumlah_obat" min="0"
                     value="{{ old('jumlah_obat', $kunjungan->jumlah_obat) }}">
             </div>
-
-
         @endif
 
         <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
     </form>
-
-    <script>
-        function previewFotoObat(event) {
-            const file = event.target.files[0];
-            const wrapper = document.getElementById('preview-wrapper');
-            const img = document.getElementById('preview-gambar');
-
-            if (file) {
-                img.src = URL.createObjectURL(file);
-                wrapper.style.display = 'block';
-            } else {
-                wrapper.style.display = 'none';
-            }
-        }
-    </script>
 </body>
 </html>

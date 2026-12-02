@@ -2,10 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Siswa extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'nama',
         'kelas',
@@ -14,14 +18,8 @@ class Siswa extends Model
         'no_hp',
     ];
 
-     public function user(): BelongsTo
-    {
-        return $this->belongsTo(User::class);
-    }
-
     public function kunjungans(): HasMany
     {
         return $this->hasMany(Kunjungan::class);
     }
 }
- 

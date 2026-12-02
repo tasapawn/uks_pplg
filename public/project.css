@@ -737,6 +737,14 @@ tbody tr:hover {
     color: var(--warn);
 }
 
+.is-hidden {
+    display: none !important;
+}
+
+.print-only {
+    display: none;
+}
+
 .obat-thumb {
     width: 44px;
     height: 44px;
@@ -744,6 +752,7 @@ tbody tr:hover {
     border-radius: 8px;
     border: 1px solid var(--border);
     display: block;
+    background-color: var(--surface-muted);
 }
 
 .obat-thumb-empty {
@@ -886,8 +895,28 @@ tbody tr:hover {
     .no-print,
     .sidebar,
     .sidebar-backdrop,
-    .topbar {
+    .topbar,
+    .col-aksi {
         display: none !important;
+    }
+
+    .print-only {
+        display: block !important;
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #0A3D2E;
+    }
+
+    .print-only h2 {
+        margin: 0 0 4px;
+        font-size: 1.2rem;
+        color: #053154;
+    }
+
+    .print-only p {
+        margin: 0;
+        font-size: 0.8rem;
+        color: #4b6372;
     }
 
     body.app-body {

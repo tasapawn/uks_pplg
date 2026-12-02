@@ -89,10 +89,11 @@
             </select>
           </div>
 
-            <div class="input-group">
-                <label for="no_hp">Nomor HP</label>
-                <input type="text" id="no_hp" name="no_hp" value="{{ old('no_hp') }}"
-                placeholder="Contoh: 081234567890" required>
+          <div class="input-group">
+            <label for="no_hp">Nomor HP</label>
+            <input type="text" id="no_hp" name="no_hp" value="{{ old('no_hp') }}"
+              placeholder="Contoh: 081234567890" maxlength="15" required>
+          </div>
 
           <button type="submit" class="btn-submit">Daftar Sekarang</button>
 

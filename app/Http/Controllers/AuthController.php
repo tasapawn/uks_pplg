@@ -30,7 +30,7 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            return redirect()->route('kunjungans.index');
+            return redirect()->route('dashboard');
         }
 
         return back()->withErrors([
@@ -56,11 +56,11 @@ class AuthController extends Controller
             'kelas'         => ['required', 'string', 'max:50'],
             'jenis_kelamin' => ['required', 'in:Laki-laki,Perempuan'],
             'jurusan'       => ['required', 'string', 'max:255'],
-            'no_hp'          => ['required', 'string', 'max:20'],
+            'no_hp'         => ['required', 'string', 'max:15'],
         ]);
 
         // Buat akun user
-        $user = User::create([
+        User::create([
             'nama'     => $validated['nama'],
             'username' => $validated['username'],
             'password' => Hash::make($validated['password']),
@@ -69,12 +69,11 @@ class AuthController extends Controller
 
         // Otomatis buat data siswa
         Siswa::create([
-            'user_id'       => $user->id,
             'nama'          => $validated['nama'],
             'kelas'         => $validated['kelas'],
             'jenis_kelamin' => $validated['jenis_kelamin'],
             'jurusan'       => $validated['jurusan'],
-            'no_hp'          => $validated['no_hp'],
+            'no_hp'         => $validated['no_hp'],
         ]);
 
         return redirect()->route('login')->with('success', 'Akun berhasil dibuat. Silakan login.');
@@ -101,6 +100,6 @@ class AuthController extends Controller
             'role'     => $validated['role'],
         ]);
 
-        return redirect()->route('kunjungans.index')->with('success', 'Akun berhasil ditambahkan.');
+        return redirect()->route('dashboard')->with('success', 'Akun berhasil ditambahkan.');
     }
 }

@@ -21,10 +21,8 @@ class User extends Authenticatable
         'nama',
         'username',
         'password',
-        'kelas',
-        'jurusan',
-        'jenis_kelamin',
-        'no_hp',];
+        'role',
+    ];
 
     /**
      * The attributes that should be hidden for serialization.

@@ -17,9 +17,8 @@ class KunjunganController extends Controller
             ->latest('tanggal_kunjungan')
             ->get();
         $siswas = Siswa::orderBy('nama')->get();
-        $obats  = Obat::orderBy('nama_obat')->get();
 
-        return view('index', compact('kunjungans', 'siswas', 'obats'));
+        return view('kunjungans.index', compact('kunjungans', 'siswas'));
     }
 
     public function create()

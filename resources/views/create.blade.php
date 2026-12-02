@@ -1,5 +1,3 @@
-create :
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -45,15 +43,19 @@ create :
         @csrf
 
         @if ($currentTipe === 'siswa')
-           
             <div class="form-group">
-                <label for="nama">Nama</label>
-                <input type="text" name="nama" id="nama" value="{{ old('nama') }}" required>
+                <label for="nama">Nama Lengkap</label>
+                <input type="text" name="nama" id="nama" value="{{ old('nama') }}" placeholder="Contoh: Budi Santoso" required>
             </div>
 
             <div class="form-group">
                 <label for="kelas">Kelas</label>
-                <input type="text" name="kelas" id="kelas" value="{{ old('kelas') }}" required>
+                <input type="text" name="kelas" id="kelas" value="{{ old('kelas') }}" placeholder="Contoh: XI RPL 1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="jurusan">Jurusan</label>
+                <input type="text" name="jurusan" id="jurusan" value="{{ old('jurusan') }}" placeholder="Contoh: PPLG / RPL" required>
             </div>
 
             <div class="form-group">
@@ -65,25 +67,18 @@ create :
                 </select>
             </div>
 
+            <div class="form-group">
+                <label for="no_hp">Nomor HP</label>
+                <input type="text" name="no_hp" id="no_hp" value="{{ old('no_hp') }}" maxlength="15" placeholder="Contoh: 081234567890" required>
+            </div>
+
         @elseif ($currentTipe === 'obat')
             <div class="form-group">
                 <label for="nama_obat">Nama Obat</label>
                 <input type="text" name="nama_obat" id="nama_obat" value="{{ old('nama_obat') }}" required>
             </div>
 
-             <div class="form-group">
-                <label for="gambar">Foto Obat (Opsional)</label>
-                @if (!empty($obat->gambar))
-                    <div id="current-image-wrapper" style="margin-bottom: 10px;">
-                        <img src="{{ asset('storage/' . $obat->gambar) }}" alt="{{ $obat->nama_obat }}">
-                    </div>
-                @endif
-                <input type="file" name="gambar" id="gambar" accept="image/*" onchange="previewFotoObat(event)">
-                <div id="preview-wrapper" style="display:none; margin-top:10px;">
-                    <img id="preview-gambar" src="{{ asset('storage/obat/default.jpg') }}" alt="Preview Foto Obat Baru">
-                </div>
-            </div>
-
+            @include('partials.obat-photo-picker', ['daftarFotoObat' => $daftarFotoObat ?? []])
 
             <div class="form-group">
                 <label for="kategori">Kategori</label>
@@ -97,7 +92,7 @@ create :
 
             <div class="form-group">
                 <label for="satuan">Satuan</label>
-                <input type="text" name="satuan" id="satuan" value="{{ old('satuan') }}" required>
+                <input type="text" name="satuan" id="satuan" value="{{ old('satuan') }}" placeholder="Contoh: Tablet, Sirup, Strip" required>
             </div>
 
             <div class="form-group">
@@ -112,7 +107,7 @@ create :
                     <option value="">-- Pilih Siswa --</option>
                     @foreach (($siswas ?? []) as $siswa)
                         <option value="{{ $siswa->id }}" {{ (string) old('siswa_id') === (string) $siswa->id ? 'selected' : '' }}>
-                            {{ $siswa->nis }} - {{ $siswa->nama }} ({{ $siswa->kelas }})
+                            {{ $siswa->nama }} ({{ $siswa->kelas }} - {{ $siswa->jurusan }})
                         </option>
                     @endforeach
                 </select>
@@ -149,20 +144,5 @@ create :
 
         <button type="submit" class="btn btn-primary">Simpan</button>
     </form>
-
-    <script>
-        function previewFotoObat(event) {
-            const file = event.target.files[0];
-            const wrapper = document.getElementById('preview-wrapper');
-            const img = document.getElementById('preview-gambar');
-
-            if (file) {
-                img.src = URL.createObjectURL(file);
-                wrapper.style.display = 'block';
-            } else {
-                wrapper.style.display = 'none';
-            }
-        }
-    </script>
 </body>
 </html>
